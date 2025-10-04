@@ -1,0 +1,160 @@
+.experience-container { padding: 5rem 0; background: transparent; }
+
+.section-header {
+  margin-bottom: 3rem;
+
+  .section-subtitle {
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    color: #FFFFFF;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+
+    @media (max-width: 768px) {
+      font-size: 2rem;
+    }
+  }
+
+  .section-divider {
+    width: 60px; height: 3px; background: #FFD700;
+    margin: 0 auto;
+    border-radius: 2px;
+  }
+}
+
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #FFD700;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-marker {
+      position: absolute;
+      left: -2.5rem;
+      top: 0.5rem;
+      width: 1rem;
+      height: 1rem;
+      background: #FFD700;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.8);
+      box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.6);
+    }
+
+    .timeline-content {
+      background: rgba(255,255,255,0.06);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+      }
+
+      .timeline-header {
+        margin-bottom: 1rem;
+
+          .position-title {
+            color: #FFFFFF;
+          font-size: 1.5rem;
+          font-weight: 600;
+          margin-bottom: 0.5rem;
+        }
+
+          .company-name {
+            color: #FFD700;
+          font-size: 1.1rem;
+          font-weight: 500;
+          margin-bottom: 0.5rem;
+        }
+
+          .timeline-date {
+            color: rgba(255,255,255,0.7);
+          font-size: 0.9rem;
+          font-weight: 500;
+            background: rgba(255, 215, 0, 0.12);
+            color: #FFD700;
+          padding: 0.25rem 0.75rem;
+          border-radius: 20px;
+          display: inline-block;
+        }
+      }
+
+      .timeline-body {
+          .position-description {
+            color: rgba(255,255,255,0.75);
+          line-height: 1.6;
+          margin: 0;
+        }
+      }
+    }
+  }
+}
+
+.no-experience {
+  padding: 3rem 0;
+
+  i {
+    color: #ddd;
+  }
+
+  h4 {
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .experience-container {
+    padding: 3rem 0;
+  }
+
+  .section-header .section-title {
+    font-size: 2rem;
+  }
+
+  .timeline {
+    padding-left: 1.5rem;
+
+    &::before {
+      left: 0;
+    }
+
+    .timeline-item .timeline-marker {
+      left: -2rem;
+    }
+
+    .timeline-content {
+      padding: 1.5rem;
+    }
+  }
+}

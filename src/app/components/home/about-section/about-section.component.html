@@ -1,0 +1,150 @@
+<div class="about-container" #aboutContainer>
+  <!-- Background Elements -->
+  <div class="about-background">
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+    <div class="bg-shape bg-shape-3"></div>
+  </div>
+
+  <div class="container">
+    <div class="row">
+      <!-- Section Header -->
+      <div class="col-12 text-center mb-5" data-aos="fade-up">
+        <div class="section-header">
+          <h6 class="section-subtitle">About Me</h6>
+          <h2 class="section-title">Get to Know Me</h2>
+          <div class="section-divider"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row align-items-center">
+      <!-- Enhanced Profile Image -->
+      <div class="col-lg-5 mb-4 mb-lg-0" data-aos="fade-right" data-aos-delay="200">
+        <div class="profile-image-container">
+          <div class="profile-image-wrapper">
+            <div class="profile-image-main">
+              <img src="assets/img/WhatsApp Image 2025-08-10 at 2.05.14 PM.jpeg" 
+                   alt="Emad Heiba - Full Stack Developer" 
+                   class="profile-image"
+                   #profileImage
+                   (load)="onImageLoad($event)">
+              <div class="image-glow"></div>
+              <div class="image-border"></div>
+            </div>
+            <div class="profile-shape"></div>
+            <div class="floating-elements">
+              <div class="floating-icon icon-1">
+                <i class="fab fa-angular"></i>
+              </div>
+              <div class="floating-icon icon-2">
+                <i class="fab fa-node-js"></i>
+              </div>
+              <div class="floating-icon icon-3">
+                <i class="fab fa-js"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enhanced About Content -->
+      <div class="col-lg-7" data-aos="fade-left" data-aos-delay="400">
+        <div class="about-content">
+          <div class="about-badge">
+            <span class="badge-text">
+              <i class="fas fa-star me-2"></i>
+              Full Stack Developer
+            </span>
+          </div>
+
+          <h3 class="about-title">
+            {{ getFirstSentence() }}
+          </h3>
+          
+          <p class="about-description">
+            {{ aboutData?.longBio || 'Full Stack Developer specialized in Angular and Node.js, with strong experience in front-end development using Angular and TypeScript, as well as back-end development using Node.js and Express within the MVC architecture. Skilled in MongoDB, JWT authentication, and API integration.' }}
+          </p>
+
+          <!-- Enhanced Highlights -->
+          <div class="highlights-section" *ngIf="hasHighlights()">
+            <h4 class="highlights-title">
+              <i class="fas fa-lightbulb me-2"></i>
+              Key Highlights:
+            </h4>
+            <div class="highlights-grid">
+              <div *ngFor="let highlight of getHighlights(); let i = index" 
+                   class="highlight-item" 
+                   [attr.data-aos]="'fade-up'"
+                   [attr.data-aos-delay]="(i * 100).toString()">
+                <div class="highlight-icon-wrapper">
+                  <i class="fas fa-check-circle highlight-icon"></i>
+                </div>
+                <span class="highlight-text">{{ highlight }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Enhanced Skills Preview -->
+          <div class="skills-preview">
+            <h4 class="skills-preview-title">
+              <i class="fas fa-code me-2"></i>
+              Core Technologies:
+            </h4>
+            <div class="skills-tags">
+              <span class="skill-tag" *ngFor="let skill of getCoreSkills()">
+                <i [class]="getSkillIcon(skill)"></i>
+                {{ skill }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Enhanced Call to Action -->
+          <div class="about-actions">
+            <a href="#skills" class="btn btn-primary btn-enhanced">
+              <i class="fas fa-code me-2"></i>
+              View Skills
+              <span class="btn-ripple"></span>
+            </a>
+            <a href="#projects" class="btn btn-outline-primary btn-enhanced ms-3">
+              <i class="fas fa-project-diagram me-2"></i>
+              View Projects
+              <span class="btn-ripple"></span>
+            </a>
+          </div>
+
+          <!-- Experience Summary -->
+          <div class="experience-summary">
+            <div class="exp-item">
+              <div class="exp-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div class="exp-content">
+                <span class="exp-number">3+</span>
+                <span class="exp-label">Years Experience</span>
+              </div>
+            </div>
+            <div class="exp-item">
+              <div class="exp-icon">
+                <i class="fas fa-project-diagram"></i>
+              </div>
+              <div class="exp-content">
+                <span class="exp-number">20+</span>
+                <span class="exp-label">Projects Completed</span>
+              </div>
+            </div>
+            <div class="exp-item">
+              <div class="exp-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <div class="exp-content">
+                <span class="exp-number">15+</span>
+                <span class="exp-label">Happy Clients</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

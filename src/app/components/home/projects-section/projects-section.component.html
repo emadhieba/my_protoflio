@@ -1,0 +1,88 @@
+<div class="projects-container" #projectsContainer>
+  <div class="container">
+    <div class="row">
+      <!-- Section Header -->
+      <div class="col-12 text-center mb-5" data-aos="fade-up">
+        <div class="section-header">
+          <h6 class="section-subtitle">My Work</h6>
+          <h2 class="section-title">Featured Projects</h2>
+          <div class="section-divider"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row" *ngIf="projectsData && projectsData.length > 0; else noProjects">
+      <div class="col-lg-4 col-md-6 mb-4" 
+           *ngFor="let project of projectsData; let i = index"
+           [attr.data-aos]="'fade-up'" 
+           [attr.data-aos-delay]="(i * 200).toString()">
+        <div class="project-card" 
+             (click)="onProjectClick(project)"
+             (keydown)="onProjectKeydown($event, project)"
+             tabindex="0"
+             [class.clickable]="project.links.live || project.links.repo">
+          <div class="project-image">
+            <img *ngIf="project.image" 
+                 [src]="project.image" 
+                 [alt]="project.title"
+                 class="project-img"
+                 (load)="onImageLoad($event)">
+            <div class="project-placeholder" *ngIf="!project.image">
+              <i class="fas fa-code"></i>
+            </div>
+            <div class="project-overlay">
+              <div class="project-actions">
+                <a *ngIf="project.links?.live" 
+                   [href]="project.links.live" 
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-sm btn-primary project-btn live-btn"
+                   (click)="$event.stopPropagation()">
+                  <i class="fas fa-external-link-alt me-1"></i>
+                  View Live
+                </a>
+                <a *ngIf="project.links?.repo" 
+                   [href]="project.links.repo" 
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-sm btn-outline-light project-btn code-btn"
+                   (click)="$event.stopPropagation()">
+                  <i class="fab fa-github me-1"></i>
+                  View Code
+                </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="project-content">
+            <h4 class="project-title">{{ project.title }}</h4>
+            <p class="project-description">{{ project.description }}</p>
+            
+            <div class="project-tags">
+              <span class="tag" 
+                    *ngFor="let tag of project.tags">{{ tag }}</span>
+            </div>
+            
+            <!-- Click indicator -->
+            <div class="click-indicator" *ngIf="project.links?.live || project.links?.repo">
+              <i class="fas fa-external-link-alt"></i>
+              <span>Click to visit</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noProjects>
+      <div class="row">
+        <div class="col-12 text-center" data-aos="fade-up">
+          <div class="no-projects">
+            <i class="fas fa-code fa-3x mb-3 text-muted"></i>
+            <h4 class="text-muted">Projects Coming Soon</h4>
+            <p class="text-muted">I'm currently working on some exciting projects. Check back soon!</p>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+</div>

@@ -1,0 +1,116 @@
+<div class="skills-container" #skillsContainer>
+  <div class="container">
+    <div class="row">
+      <!-- Section Header -->
+      <div class="col-12 text-center mb-5" data-aos="fade-up">
+        <div class="section-header">
+          <h6 class="section-subtitle">My Skills</h6>
+          <h2 class="section-title">Technical Expertise</h2>
+          <div class="section-divider"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Skills Description -->
+      <div class="col-lg-4 mb-4 mb-lg-0" data-aos="fade-right" data-aos-delay="200">
+        <div class="skills-intro">
+          <h3 class="skills-intro-title">My Technical Journey</h3>
+          <p class="skills-intro-text">
+            I've developed expertise in modern web technologies through hands-on experience 
+            building full-stack applications. My skills span from front-end frameworks to 
+            back-end development and database management.
+          </p>
+          
+          <div class="skills-summary">
+            <div class="summary-item">
+              <div class="summary-number">5+</div>
+              <div class="summary-label">Years Experience</div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-number">20+</div>
+              <div class="summary-label">Projects Completed</div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-number">10+</div>
+              <div class="summary-label">Technologies</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills List -->
+      <div class="col-lg-8" data-aos="fade-left" data-aos-delay="400">
+        <div class="skills-list">
+                      <div class="skill-bar" *ngFor="let skill of skillsData; let i = index" 
+               [attr.data-aos]="'fade-up'" 
+               [attr.data-aos-delay]="(i * 100).toString()">
+            <div class="skill-header">
+              <div class="skill-name">{{ skill.name }}</div>
+              <div class="skill-percentage">{{ skill.level }}%</div>
+            </div>
+            
+            <div class="skill-progress-container">
+              <div class="progress-bar">
+                <div class="skill-progress-fill" 
+                     [style.width.%]="skill.level"
+                     [attr.data-percentage]="skill.level">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional Skills -->
+    <div class="row mt-5">
+      <div class="col-12" data-aos="fade-up" data-aos-delay="600">
+        <div class="additional-skills">
+          <h4 class="additional-skills-title">Other Skills & Tools</h4>
+          <div class="skills-grid">
+            <div class="skill-category">
+              <h5 class="category-title">Frontend</h5>
+              <div class="category-skills">
+                <span class="skill-tag">HTML5</span>
+                <span class="skill-tag">CSS3</span>
+                <span class="skill-tag">Sass/SCSS</span>
+                <span class="skill-tag">Bootstrap</span>
+                <span class="skill-tag">jQuery</span>
+              </div>
+            </div>
+            
+            <div class="skill-category">
+              <h5 class="category-title">Backend</h5>
+              <div class="category-skills">
+                <span class="skill-tag">Express.js</span>
+                <span class="skill-tag">REST APIs</span>
+                <span class="skill-tag">JWT</span>
+                <span class="skill-tag">MVC Pattern</span>
+              </div>
+            </div>
+            
+            <div class="skill-category">
+              <h5 class="category-title">Database</h5>
+              <div class="category-skills">
+                <span class="skill-tag">MongoDB</span>
+                <span class="skill-tag">SQL</span>
+                <span class="skill-tag">Mongoose</span>
+              </div>
+            </div>
+            
+            <div class="skill-category">
+              <h5 class="category-title">Tools</h5>
+              <div class="category-skills">
+                <span class="skill-tag">Git</span>
+                <span class="skill-tag">VS Code</span>
+                <span class="skill-tag">Postman</span>
+                <span class="skill-tag">npm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

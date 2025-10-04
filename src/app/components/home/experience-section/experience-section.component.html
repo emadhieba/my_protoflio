@@ -1,0 +1,81 @@
+<section class="experience-section" id="experience">
+  <div class="container">
+    <div class="row">
+      <!-- Section Header -->
+      <div class="col-12 text-center mb-5" data-aos="fade-up">
+        <div class="section-header">
+          <h6 class="section-subtitle">My Journey</h6>
+          <h2 class="section-title">Work Experience</h2>
+          <div class="section-divider"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12">
+        <div class="timeline">
+          <div class="timeline-item" 
+               *ngFor="let experience of experienceData; let i = index"
+               [attr.data-aos]="'fade-up'" 
+               [attr.data-aos-delay]="(i * 200).toString()">
+            
+            <div class="timeline-marker"></div>
+            
+            <div class="timeline-content">
+              <div class="experience-header">
+                <h3 class="job-title">{{ experience.title }}</h3>
+                <h4 class="company-name">{{ experience.company }}</h4>
+                <div class="job-period">
+                  <span class="period-start">{{ experience.startDate }}</span>
+                  <span class="period-separator"> - </span>
+                  <span class="period-end">{{ experience.endDate || 'Present' }}</span>
+                </div>
+              </div>
+              
+              <div class="job-description">
+                <p>{{ experience.description }}</p>
+              </div>
+              
+              <div class="job-responsibilities" *ngIf="experience.responsibilities">
+                <h5>Key Responsibilities:</h5>
+                <ul class="responsibilities-list">
+                  <li *ngFor="let responsibility of experience.responsibilities">
+                    {{ responsibility }}
+                  </li>
+                </ul>
+              </div>
+              
+              <div class="job-achievements" *ngIf="experience.achievements">
+                <h5>Key Achievements:</h5>
+                <ul class="achievements-list">
+                  <li *ngFor="let achievement of experience.achievements">
+                    {{ achievement }}
+                  </li>
+                </ul>
+              </div>
+              
+              <div class="job-technologies" *ngIf="experience.technologies">
+                <h5>Technologies Used:</h5>
+                <div class="tech-tags">
+                  <span class="tech-tag" *ngFor="let tech of experience.technologies">{{ tech }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Download Resume Button -->
+    <div class="row mt-5">
+      <div class="col-12 text-center">
+        <div class="download-resume" data-aos="fade-up">
+          <a href="#contact" class="btn btn-primary btn-lg">
+            <i class="fas fa-download me-2"></i>
+            Download Full Resume
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

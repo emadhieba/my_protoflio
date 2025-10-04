@@ -1,0 +1,40 @@
+{
+  "name": "emad-portfolio",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/animations": "^19.2.14",
+    "@angular/common": "^19.2.14",
+    "@angular/compiler": "^19.2.14",
+    "@angular/core": "^19.2.14",
+    "@angular/forms": "^19.2.14",
+    "@angular/platform-browser": "^19.2.14",
+    "@angular/platform-browser-dynamic": "^19.2.14",
+    "@angular/router": "^19.2.14",
+    "@types/three": "^0.179.0",
+    "aos": "^2.3.4",
+    "bootstrap": "^5.3.0",
+    "gsap": "^3.13.0",
+    "jquery": "^3.7.0",
+    "rxjs": "~7.8.0",
+    "three": "^0.179.1",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.15.1"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^19.2.15",
+    "@angular/cli": "^19.2.15",
+    "@angular/compiler-cli": "^19.2.14",
+    "@types/aos": "^3.0.4",
+    "@types/jquery": "^3.5.24",
+    "@types/node": "^18.0.0",
+    "typescript": "~5.5.4"
+  }
+}
